@@ -1,16 +1,17 @@
-## Import CityGML
+# Import CityGML
 
 This is a [Blender](https://www.blender.org/) addon to import geometry (only geometry) from 3d city models encoded in CityGML files.
 It was started by Dealga McArdle ([zeffii](https://github.com/zeffii/)) in 2015 as [io_cityGML_basic](https://github.com/zeffii/io_cityGML_basicis) addon for Blender 2.7, in 2020 was updated for 2.8 and 2.9.
 
 There can be much non-geometrical information in CityGML files, for example materials, textures, building part classifications (wall, roof, floor, furniture), number of floors, roof type, adresses, ocupancy and much more. Properties can be assigned to objects (buiilding, road, tunel) or parts (wall, roof), or geometry (solids, polygons, triangles). There is no limitation in amount of information stored in CityGML file and there was no intention to import more than geometry.
 
-## Functionality
+## Basic Functionality
 Addon imports geometry from CityGML file (or files) as one mesh/object (per file).
+> basic means basic :)
 
 ## Installation
 
-1. Download [this](https://github.com/ppaawweeuu/Import_CityGML/) repository as zip (through GitHub this can be done through the `Clone or download` > `Download ZIP` green button).
+1. Download repository as zip (through GitHub this can be done through the `Clone or download` > `Download ZIP` green button).
 
 2. Run `Blender` and go to `Edit > Preferences > Add-ons` and press the `Install...` button.
 
@@ -19,42 +20,110 @@ Addon imports geometry from CityGML file (or files) as one mesh/object (per file
 4. Enable the plugin from the list, by ticking the empty box next to the add-on's name. (Optional: If this is an update, un-tick and tick again the plugin to reload it!)
 
 ## Features:
- 
- - IO menu item (import cityGML .xml)
- - imports all geometry as one object
- - imports gml:posList and lists of gml:pos tags
- - object&mesh name = imported file name
- - imports ground triangles (if any)
- - imports into current collection
- - multiple file import
- - exeption handling if xml file has no geometry
- - console progress info
- - import scale dialog
- - origin point dialog
- - recalculate viewport clipping dialog
 
-basic means basic :)
+### Menu
 
-![image](https://cloud.githubusercontent.com/assets/619340/11531034/fb9bf4cc-98f9-11e5-856f-64ea4c78e3cd.png)
+import menu item (import cityGML .xml)
+
+![](https://github.com/ppaawweeuu/Import_CityGML/blob/master/img/01_menu.png)
 
 
+### As One
 
-## Requirements
+imports all geometry as one object
 
-- Blender Version >=2.80
+![](https://github.com/ppaawweeuu/Import_CityGML/blob/master/img/04_single.png)
+
+
+### Multi-file
+
+single or multiply file import (multiple files = multiple objecs)
+
+![](https://github.com/ppaawweeuu/Import_CityGML/blob/master/img/03_multiply.png)
+
+
+### Names
+
+imported file name = object & mesh name
+
+![](https://github.com/ppaawweeuu/Import_CityGML/blob/master/img/02_obj_mesh_names.png)
+
+
+### Options
+
+Imported object are located in 0,0,0 (their origin) but mesh points can be for example x=12342222, y=23343322, z=23. City models can be huge. That is the reason why there are some problems in Blender with displaying geometry. It means problems with zooming, rotating, shadows, view clipping etc.
+
+![](https://github.com/ppaawweeuu/Import_CityGML/blob/master/img/06_problems.gif)
+
+There are 3 workarounds:
+
+1. Origin Point
+
+We can overwrite imported geometry origin point, to be closer to Blender World Origin (0,0,0).
+
+![](https://github.com/ppaawweeuu/Import_CityGML/blob/master/img/06_options_origin.png)
+
+CityGML files are readable in Notepad ([Notepad++](https://notepad-plus-plus.org/) is much better, especially for very big text files). We can find series of coordinates between `<gml:posList>` or `<gml:pos>` tags.
+
+Below example when we could set import Origin Point x=750000, y=380000, z=0
+
+![](https://github.com/ppaawweeuu/Import_CityGML/blob/master/img/07_size.png)
+
+
+
+2. Import Scale
+
+We can scale all imported geometry to be closer to World Origin.
+
+![](https://github.com/ppaawweeuu/Import_CityGML/blob/master/img/06_options_scale.png)
+
+
+
+3. Recalculate View Clips
+
+When we work on big objects we need to change view clips. Than options can recalulate that clips based on objects size.
+
+![](https://github.com/ppaawweeuu/Import_CityGML/blob/master/img/06_options_clips.png)
+
+
+
+### Other
+
+other features:
+* imports into current collection
+* imports `<gml:posList>` and lists of `<gml:pos>` tags
+* imports ground triangles (if any)
+* exeption handling if xml file has no geometry & console progress info
+
+![](https://github.com/ppaawweeuu/Import_CityGML/blob/master/img/05_console.png)
+
+
+
+
 
 ## Testing Datasets
+
+Addon was tested on files from 
+
+[Warszawa - map link](https://mapy.geoportal.gov.pl/imap/Imgp_2.html?locale=pl&gui=new&sessionID=5214135) / [Warszawa CityGML LoD1](https://integracja.gugik.gov.pl/Budynki3D/pobierz.php?d=2&plik=powiaty/lod1/1465_gml.zip) / [Warszawa CityGML LoD2](https://integracja.gugik.gov.pl/Budynki3D/pobierz.php?d=2&plik=powiaty/1465_gml.zip)
+
+[Lublin - map link](https://mapy.geoportal.gov.pl/imap/Imgp_2.html?locale=pl&gui=new&sessionID=5214138) / [Lublin CityGML LoD1](https://integracja.gugik.gov.pl/Budynki3D/pobierz.php?d=2&plik=powiaty/lod1/0663_gml.zip) / [Lublin CityGML LoD2](https://integracja.gugik.gov.pl/Budynki3D/pobierz.php?d=2&plik=powiaty/0663_gml.zip)
+
+[Krakrów - map link](https://mapy.geoportal.gov.pl/imap/Imgp_2.html?locale=pl&gui=new&sessionID=5214142) / 
+[Kraków CityGML LoD1](https://integracja.gugik.gov.pl/Budynki3D/pobierz.php?d=2&plik=powiaty/lod1/1261_gml.zip) / 
+[Kraków CityGML LoD2](https://integracja.gugik.gov.pl/Budynki3D/pobierz.php?d=2&plik=powiaty/1261_gml.zip)
+
+If you want to download any other city or county:
+1. use that [link](https://mapy.geoportal.gov.pl/imap/Imgp_2.html?locale=pl&gui=new&sessionID=5214146)
+
+![](https://github.com/ppaawweeuu/Import_CityGML/blob/master/img/11_poland_lods.png)
+
+2. zoom to any city/county you want
+
+3. 
+
 
 You can find sample datasets at the official [CityJSON](https://www.cityjson.org/datasets/#datasets-converted-from-citygml) website. In case you have 3D City Model datasets encoded in CityGML you can use the free [Conversion Tool](https://www.cityjson.org/help/users/conversion/) to convert to and from CityGML and CityJSON.
 
 Trying to import really big datasets such as `New York` will take several minutes because of the amount of information contained. With the rest sample CityJSON files everything should work noticeably faster. Depending on your machine, it could take some seconds up to few minutes minute to import the 3D City Model. 
 
-## Installation
-
-1. Download this repository as zip (through GitHub this can be done through the `Clone or download` > `Download ZIP` button).
-
-2. Run `Blender` and go to `Edit > Preferences > Add-ons` and press the `Install...` button.
-
-3. Select the downloaded ZIP and press `Install Add-on from File...`.
-
-4. Enable the plugin from the list, by ticking the empty box next to the add-on's name. (Optional: If this is an update, un-tick and tick again the plugin to reload it!)
