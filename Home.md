@@ -103,7 +103,9 @@ other features:
 
 ## Testing Datasets
 
-Addon was tested on files from 
+Addon was tested on files from polish [geoportal.gov.pl](https://mapy.geoportal.gov.pl/)
+
+Here are some direct links to CityGML files for 3 cities:
 
 [Warszawa - map link](https://mapy.geoportal.gov.pl/imap/Imgp_2.html?locale=pl&gui=new&sessionID=5214135) / [Warszawa CityGML LoD1](https://integracja.gugik.gov.pl/Budynki3D/pobierz.php?d=2&plik=powiaty/lod1/1465_gml.zip) / [Warszawa CityGML LoD2](https://integracja.gugik.gov.pl/Budynki3D/pobierz.php?d=2&plik=powiaty/1465_gml.zip)
 
@@ -113,17 +115,12 @@ Addon was tested on files from
 [Kraków CityGML LoD1](https://integracja.gugik.gov.pl/Budynki3D/pobierz.php?d=2&plik=powiaty/lod1/1261_gml.zip) / 
 [Kraków CityGML LoD2](https://integracja.gugik.gov.pl/Budynki3D/pobierz.php?d=2&plik=powiaty/1261_gml.zip)
 
-If you want to download any other city or county:
-1. use that [link](https://mapy.geoportal.gov.pl/imap/Imgp_2.html?locale=pl&gui=new&sessionID=5214146)
+Addon was also tested on other [CityGML datasets](https://www.cityjson.org/datasets/#datasets-converted-from-citygml) from [CityJSON.org](https://www.cityjson.org/) site (for example [New York](https://www1.nyc.gov/site/doitt/initiatives/3d-building.page)).
 
-![](https://github.com/ppaawweeuu/Import_CityGML/blob/master/img/11_poland_lods.png)
+## Limitations
+There is general issue with polygons with holes. Polygons in CityGML can be created by two (or more) rings. In that case inner ring is interpreted as void and is substracted from outer ring. [Rules_for_Validating_GML_Geometries_in_CityGML](http://en.wiki.quality.sig3d.org/index.php/Modeling_Guide_for_3D_Objects_-_Part_1:_Basics_(Rules_for_Validating_GML_Geometries_in_CityGML)#gml:Polygon).
 
-2. zoom to any city/county you want
+Blender sees two coplanar faces with connected vericles.
 
-3. 
-
-
-You can find sample datasets at the official [CityJSON](https://www.cityjson.org/datasets/#datasets-converted-from-citygml) website. In case you have 3D City Model datasets encoded in CityGML you can use the free [Conversion Tool](https://www.cityjson.org/help/users/conversion/) to convert to and from CityGML and CityJSON.
-
-Trying to import really big datasets such as `New York` will take several minutes because of the amount of information contained. With the rest sample CityJSON files everything should work noticeably faster. Depending on your machine, it could take some seconds up to few minutes minute to import the 3D City Model. 
+![](https://github.com/ppaawweeuu/Import_CityGML/blob/master/img/11_problems_holes.png)
 
