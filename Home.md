@@ -10,7 +10,7 @@ Addon imports geometry from CityGML file (or files) as one mesh/object (per file
 
 ## Installation
 
-1. Download [this](https://github.com/ppaawweeuu/Import_CityGML/) repository as zip (through GitHub this can be done through the `Clone or download` > `Download ZIP` button).
+1. Download [this](https://github.com/ppaawweeuu/Import_CityGML/) repository as zip (through GitHub this can be done through the `Clone or download` > `Download ZIP` green button).
 
 2. Run `Blender` and go to `Edit > Preferences > Add-ons` and press the `Install...` button.
 
